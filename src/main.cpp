@@ -4,15 +4,15 @@
 int main()
 {
     const int windowSize = 458;
-    const int spacing = 38; // distance between grid lines
+    const int spacing = 38; 
 
     sf::RenderWindow window(sf::VideoMode(windowSize, windowSize), "Grid Graph");
     window.setFramerateLimit(60);
 
-    // Store lines in a vector so we don’t lose track
+    
     std::vector<sf::RectangleShape> lines;
 
-    // Vertical lines
+   
     for (int x = 0; x <= windowSize; x += spacing)
     {
         sf::RectangleShape line(sf::Vector2f(windowSize, 1.f));
@@ -20,9 +20,10 @@ int main()
         line.setPosition({static_cast<float>(x), 0.f});
         line.setFillColor(sf::Color::White);
         lines.push_back(line);
+        line.setFillColor(sf::Color());
     }
 
-    // Horizontal lines
+    
     for (int y = 0; y <= windowSize; y += spacing)
     {
         sf::RectangleShape line(sf::Vector2f(windowSize, 1.f));
